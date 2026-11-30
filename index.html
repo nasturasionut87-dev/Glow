@@ -72,6 +72,24 @@ video.m{transform:scaleX(-1)}
 #set b{color:#00ff88;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 #set input,#set textarea{width:100%;background:#021109;border:1px solid #00ff8833;color:#e8ffe8;border-radius:8px;padding:9px;font-size:16px;-webkit-user-select:text;user-select:text;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 #set textarea{height:110px}#set button{background:#00ff88;border:0;color:#03140a;border-radius:10px;padding:11px;font-weight:800;font-size:15px}
+
+#mic{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 118px);z-index:5;background:#021109b3;border:1px solid #00ff8844;color:#00ff88;width:40px;height:40px;border-radius:50%;font-size:16px;box-shadow:0 0 10px #00ff8822}
+#mic.on{background:#00ff88;color:#03140a;border-color:#00ff88;box-shadow:0 0 14px #00ff8888;animation:p 1.4s infinite}
+#mic.hid{display:none}
+#micind{position:fixed;right:56px;top:calc(env(safe-area-inset-top) + 128px);z-index:5;font-size:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#00ff88;display:none;letter-spacing:.4px;text-shadow:0 0 8px #00ff88aa}
+#micind.show{display:block}
+#gift{font-size:15px;padding:10px 44px 10px 12px;max-width:88%;top:calc(env(safe-area-inset-top) + 78px)}
+#flash{position:fixed;inset:0;z-index:14;pointer-events:none;opacity:0;transition:opacity .12s}
+#flash.buy{opacity:1;background:linear-gradient(90deg,#00ff8866 0%,transparent 16%,transparent 84%,#00ff8866 100%),linear-gradient(180deg,#00ff8859 0%,transparent 20%,transparent 80%,#00ff8859 100%)}
+#flash.sell{opacity:1;background:linear-gradient(90deg,#ff4d5e66 0%,transparent 16%,transparent 84%,#ff4d5e66 100%),linear-gradient(180deg,#ff4d5e59 0%,transparent 20%,transparent 80%,#ff4d5e59 100%)}
+#whale{position:fixed;left:10px;right:10px;top:30%;z-index:16;pointer-events:none;opacity:0;transform:scale(.86);transition:opacity .18s,transform .18s;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:900;font-size:clamp(18px,5.8vw,28px);line-height:1.25;padding:16px 14px;border-radius:14px;letter-spacing:.5px;text-transform:uppercase}
+#whale.show{opacity:1;transform:scale(1)}
+#whale.buy{background:#00ff88f2;color:#03140a;box-shadow:0 0 40px #00ff88cc,0 0 80px #00ff8866}
+#whale.sell{background:#ff4d5ef2;color:#fff;box-shadow:0 0 40px #ff4d5ecc,0 0 80px #ff4d5e66}
+.rain{position:fixed;z-index:15;pointer-events:none;animation:fall 1.7s cubic-bezier(.2,.6,.3,1) forwards;filter:drop-shadow(0 0 6px #0008)}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.15}}
+.ct{white-space:pre-wrap}
+
 </style>
 </head>
 <body>
@@ -101,6 +119,11 @@ video.m{transform:scaleX(-1)}
   <div class="chip" id="tm">00:00</div>
 </div>
 <button id="flip" aria-label="flip camera">⟳</button>
+
+<button id="mic" class="hid" type="button" aria-label="toggle microphone">🎙</button>
+<div id="micind">listening</div>
+<div id="flash"></div>
+<div id="whale"></div>
 <div id="gift"></div>
 <div id="feed"></div>
 <form id="bar">
@@ -137,6 +160,7 @@ const C=`ser what's the CA 👀|aped 2 SOL lfg|dev is based|chart looks cooked n
 const N=`degen_dave.sol|0xChloe|pumpinpete|solsniper99|diamondhandz_uk|rugpulled_ron|apezilla_|chartjunkie|wendip_dan|jeetno_more|trenchbaby|anon_rink|liqhunter|moonbag_mia|prio_fee_pete|freshwallet7|copium_carl|hopiumhannah|wickslayer|candlecooker|based_bren|gamblesam|nfa_nina|dyor_duke|slippage_sue|bundlemiss|rpc_ricky|gaswar_gaz|trench_tom|degenlisa|solordead|onchain_oli|paperhanded_p|whale_watchin|tinybags_|maxsize_min|clicker_cait|launchchaser|stealthmiss|fairlaunch_f|mintcheck_meg|lplocked_lee|freezeauth_|doxxme_not|anondev_fan|ctlurker|raidcaptain|memelord_uk|toadfarmer|blorb_maxxi|zestybags|nootnoot_x|glooptrader|sparkape|munchkinsol|sniper_sid|boundtobond|graduated_g|lowcaplucy|highrisk_harry|binary_beth|zerorhero|valhalla_v|stopnone|convicted_|sizein_sam|crumbadd|lastadd_lol|touchgrass_tmrw|trader_3am|tesco_and_trade|teatrader_uk|manc_degen|londonliq|leeds_lps|brumbags|glasgowgas|cardiff_charts|essexentry|scott_degen|irishonchain|waleswicks|bagsyben|ruggedagain|newwalletnewme|ignorelinks|smartmoney_s|dumbmoney_d|top10chunky|holdersup|volumeup_|volumedied|organicmaybe|bottedsus|floorisin|bearflagben|bullflag_bea|macd_idk|vibesonly_|uponly_ulric|dipbuyer_deb|topbuyer_tim|roundtrip_ray|moonbag10pct|trimmer_t|letitrid|pnlplease|greenplease|redacted_bags|ca_please|tickerless|logogoeshard|bannermaxxi|tgpoppin|revokedmaybe|bundleboy|prio_max|rpcbetter|txlanded|failedtx_fred|retryrick|lethimcook_|ser_seriously|anonthoughts|chatlurks|livewatcher|splitcreen|secondmonitor|trenches24|onchaininsomnia|blocktimeben|rentclaimer|winneeded|thisistheone_|saidit12x|soon_tm|wenrich_|believer_b|nfa_pls|dyorharder|funmoneyyeah|clownsize|allinandy|maxdegen_|one_more_cdl|bondingsoon|almostthere_|jeetalert|holdtheline_|dontfade|fadedagain|runnerchaser|lateentry_liz|earlyish|fiftyfifty|yologentle|immaculatevibes|trustprocess|basedtakes|massivew`.split('|');
 const G=[['Rocket','🚀'],['Diamond Hands','💎'],['Whale','🐋'],['Moon','🌕'],['Pump','🔥'],['Paper Hands','🧻'],['Laser Eyes','👀'],['Trend Candle','🕯️'],['Gold Bag','💰'],['Ape','🦍']];
 const TK=['FROG','BLORB','ZESTY','NOOT','GLOOP','WOMP','YAPPR','SNOOT','FLIB','MUNCH','SPARK','DRIPZ','NEONX','WOBBL','PLINK','ZORP','FIZZL','NIBBL','BOOPX','YONK','GLINT','PUDDL','HORNX','VIBEX'];
+const LC=`i've been watching this since the first candle and the structure is cleaner than most launches today. still nfa obviously.|just hopped off the train and opened the chart. we actually held that wick. uk gang still in?|not gonna lie my last three plays got cooked, so if this one prints i might finally touch grass. probably not though.|can someone actually explain the tokenomics in plain english? every thread i open is just rockets and copium.|split screening the live and the chart and my heart rate is not okay. one more green candle and i'm adding a crumb.|dev looks based so far but i've said that before. somebody please check if mint is revoked and lp is locked.|london afternoon session usually gets spicy and i'm hoping we don't fade it this time. volume needs to show up.|i told myself this was the last degen play of the week. that was tuesday. anyway i'm still here and still nfa.|the top holders look a bit chunky but not terrifying. if a whale dumps we're catching a knife and calling it a dip.|just made a cup of tea and sat down to this live. if it rugs while i'm sipping i'm going to be properly annoyed.|caught the first candle lucky then almost sold the wick like a clown. still in, size is smaller than i wanted though.|anyone else refreshing every two seconds? my rpc is lagging and i swear my tx is going to land late again.|i missed the last five runners and i'm not missing this one. that's also what i said about the last one. send it anyway.|honestly the meme is actually funny which is more than i can say for most of these. community vibe is early but good.|if we bond in the next hour this chat is going to be unhinged and i am here for it. stay live through that candle please.|my pnl is still in the mud from yesterday so i'm sizing down. fun money only, which is what i say before i size up.|technicals say up only and also we're doomed, so i'm trading on vibes plus a little hopium like a professional.|don't click any random links in the dms, someone is already impersonating. report it and keep your seed offline.|watching from manchester and it's late and i should be asleep. one more candle. i have said one more candle four times.|the sell wall got eaten then a new one appeared. book is thin so slippage might be nasty if you ape size.|i'm not selling the last ten percent no matter what. if it 100xs i'll cry, if it rugs i'll go outside for once.|need a win tonight because the trenches have been brutal. this one feels different, which is usually the copium talking.|who is the dev and did they actually buy more or was that a wallet shuffle? would love a straight answer in chat.|volume looks more organic than the last one i aped, but i also thought that last time. still, higher lows are printing.|just got in from work and this is perfect timing. someone catch me up, did we already bond or is the curve still filling?|if new york wakes up and this is still holding, we might actually move. london open pumped the last one, maybe again.|i always buy the top and i'm trying not to this time. the dip looks juicy but my entries have been mid all week.|gas was crazy at launch and the snipers had a field day. late as usual but there's maybe still time. 50/50 degen math.|please talk us through the chart for a second. where's your invalidation, or are we in no-stop conviction mode again?|the logo goes hard and the banner is clean, i'll give them that. now we just need volume and for ct not to fade us.|i closed a few empty accounts earlier and claimed leftover sol. back to degenning, unfortunately, and gladly.|this chain is so fast i can't keep up. by the time i look at a candle the next one already decided my fate.|holding till 10x or zero, which is a lifestyle and not a strategy. chat keep me honest if i try to add again.|someone dumped a bag and the wick was nasty, but we bounced. if this is the floor i'm adding a very small crumb.|fomo is real and discipline is dead. i said only fun money, then i looked at the green candle, so here we are.|is this still under the radar or has ct already found it? once the timeline catches on we either run or get cooked.|lp locked, mint revoked, freeze auth off, that's what i want to hear before i size in. has anyone actually checked?|i'm splitting my attention between this live and a worksheet i should be doing. the worksheet is losing, obviously.|paper hands everywhere on that last dip and they gifted us a better entry. thanks jeets, i'll take those bags.|if it dumps after bond that's often a fakeout, or it dumps for real, who knows. i usually wait for the first red.|uk market hours hitting different today. tesco run later, please don't rug while i'm in the queue for meal deal.|the community is early and a bit chaotic and that's honestly why i like it. we need more holders though, not just chat.|i've got alerts on and they're going mental. broke resistance, lost it, reclaimed it. pick a side, chart, please.|nfa and dyor and all that, but the vibe is immaculate right now. if it flips off in ten minutes i was never here.|bridging took longer than i wanted and i was praying the whole time. sol gas is cheap at least, rent less so.|tell me why i'm averaging down like a clown after saying i would start smaller. famous last words, part three.|a whale just entered and now everyone is a genius. follow that wallet or wait for the wick, your call, not mine.|can't sleep till we bond, which is a terrible plan, but the trenches never close and neither do i apparently.|the name is fire, ticker is decent, now make some memes chat or this thing stays mid. raid when the accs are ready.|smart money might be in, or it's just decent wallets that also get rugged. distribution looks fine-ish to me.|i sold the bottom as usual then rebought higher. round trip merchant reporting in. please nobody screenshot this.|if you're entering now set slippage a bit higher, the book is thin and i already paid the tax of being impatient.|we're so back, or it's so over, and both can be true in the same hour. i'm staying till the end either way.|dev just posted and the comments are unhinged. pin the socials and stop asking for a ca in every other message.|i need better sleep and worse charts, or the other way around. anyway gm if you're just joining, this has been a ride.|low cap gem maybe, or literal zero, binary outcome, i like it. volatility is the point, even when my hands are sweaty.|don't fade this one just because the last five faded you. or do, i'm not your risk manager, nfa, obviously.|my sister walked in, asked what a candle was, and left. respect. i'll be here explaining wicks to myself until gn.|rotation incoming from the last ticker and some of that size is landing here. hope it's sticky and not a quick flip.|been here since the start and the chat has gotten louder, which usually means either a run or a dump is close.|i keep saying touch grass after this, and i will, right after one more add. liar, i know, you don't have to say it.|the first five minutes after bond are chaos. if you're going to ape, at least have a plan for the first red candle.|watching with a cuppa and this better print. i'm not greedy, a small win would restore my faith for about ten minutes.|onchain never sleeps and my bank account has noticed. still, this live is chaotic in a good way, stay on a bit longer.|if asia session was wild, wait until the overlap. might move, might wick us out, i'm putting alerts on either way.|someone please confirm this isn't botted volume. looks organic to me but i've been wrong and loud about it before.`.split('|');
 const COL=['#00ff88','#3dffb0','#ff4d5e','#ffb347','#7ad7ff','#c8ff6b','#e599f7','#63e6be','#ffa94d','#9ee7ff'];
 const $=id=>document.getElementById(id),R=a=>a[Math.random()*a.length|0];
 const ls=localStorage;
@@ -156,7 +180,7 @@ const b=own?'':badge();
 d.innerHTML=`<div class="ci" style="background:${c}">${initial(name)}</div><div class="bubble"><div class="cn"></div><div class="ct"></div></div>`;
 const cn=d.querySelector('.cn');cn.textContent=name;if(b)cn.insertAdjacentHTML('beforeend',b);
 d.querySelector('.ct').textContent=text;add(d)}
-function nextC(){const p=pool();let t,i=0;do{t=R(p)}while(recent.includes(t)&&i++<80);recent.push(t);if(recent.length>40)recent.shift();return t}
+function nextC(){const p=(Math.random()<.2&&LC.length)?LC:pool();let t,i=0;do{t=R(p)}while(recent.includes(t)&&i++<80);recent.push(t);if(recent.length>40)recent.shift();return t}
 function floater(x,y){const h=document.createElement('div');h.className='h';h.textContent=R(['🚀','💎','🌕','🔥','🐋']);
 h.style.left=(x??innerWidth-60+Math.random()*30)+'px';h.style.top=(y??innerHeight-120)+'px';h.style.setProperty('--dx',(Math.random()*80-40)+'px');document.body.appendChild(h);setTimeout(()=>h.remove(),2500)}
 function loopC(){const r=Math.random();if(r<.1){const d=document.createElement('div');d.className='j';d.textContent=R(N)+' joined';add(d)}else comment(R(N),nextC());
@@ -170,12 +194,75 @@ function loopV(){const elapsed=(Date.now()-t0)/1000;
 if(!ramped){const p=Math.min(1,elapsed/rampFor),eased=1-Math.pow(1-p,2);const base=startV+(rampTarget-startV)*eased;const jit=(Math.random()*2-1)*Math.max(12,base*0.012);viewers=base+jit;if(p>=1){ramped=true;viewers=Math.max(S.min,Math.min(S.max,viewers))}}
 else{let d=(Math.random()-0.48)*(30+Math.random()*140);if(Math.random()<0.16)d=-(8+Math.random()*90);if(Math.random()<0.1)d*=2.2;if(viewers>S.max-250)d=-Math.abs(d)-20;if(viewers<S.min+250)d=Math.abs(d)+20;viewers=Math.max(S.min,Math.min(S.max,viewers+d))}
 showV();setTimeout(loopV,700+Math.random()*1100)}
-function toast(html,sell){const e=$('gift');e.classList.toggle('sell',!!sell);e.textContent=html;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),3000)}
-function loopG(){setTimeout(()=>{
-  if(Math.random()<.45){const amt=(0.4+Math.random()*18).toFixed(1),tk=R(TK),buy=Math.random()>.28;
-    toast(buy?`someone bought ${amt} SOL of $${tk}`:`someone sold ${amt} SOL of $${tk}`,!buy);
-  }else{const g=R(G);toast(`${R(N)} sent a ${g[0]} ${g[1]}`)}
-  loopG()},12000+Math.random()*20000)}
+function toast(html,sell){const e=$('gift');e.classList.toggle('sell',!!sell);e.textContent=html;e.classList.add('s');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('s'),3000)}
+function fmtSol(n){n=+n;return Math.abs(n-Math.round(n))<0.05?String(Math.round(n)):n.toFixed(1)}
+function tradeAmt(){if(Math.random()<0.25){const r=Math.random();if(r<.55)return +(26+Math.random()*54).toFixed(1);if(r<.9)return Math.round(80+Math.random()*220);return Math.round(300+Math.random()*200)}return +(1+Math.random()*24).toFixed(1)}
+let rainT=[];
+function rain(emojis,n){rainT.forEach(t=>t.remove());rainT=[];
+  for(let i=0;i<n;i++){const el=document.createElement('div');el.className='rain';el.textContent=R(emojis);
+    el.style.left=(Math.random()*100)+'vw';el.style.top=(-8-Math.random()*30)+'vh';el.style.fontSize=(22+Math.random()*22)+'px';
+    el.style.setProperty('--dx',(Math.random()*80-40)+'px');el.style.setProperty('--rot',(200+Math.random()*280)+'deg');
+    el.style.animationDelay=(Math.random()*0.35)+'s';document.body.appendChild(el);rainT.push(el);setTimeout(()=>el.remove(),2200)}}
+let whaleT;
+function whaleAlert(buy,a,tk){const f=$('flash'),w=$('whale');
+  f.className=buy?'buy':'sell';w.className=(buy?'buy':'sell')+' show';
+  w.textContent=buy?`WHALE BUY ${a} SOL of $${tk}`:`WHALE SELL ${a} SOL of $${tk}`;
+  rain(buy?['🚀','🚀','💸','💵','💰','💎']:['🧻','🔻','📉','💥','💦'],26+Math.random()*10|0);
+  if(buy)for(let i=0;i<8;i++)setTimeout(()=>floater(Math.random()*innerWidth,80+Math.random()*180),i*80);
+  clearTimeout(whaleT);whaleT=setTimeout(()=>{f.className='';w.className='';},2800)}
+const buyReact=(a,tk)=>[`WHALE ALERT 🐳`,`someone just aped ${a} sol of $${tk} 🚀`,`who just bought ${a} sol 👀`,`follow that wallet lmao`,`$${tk} just got a ${a} sol bag`,`that's a proper whale buy on $${tk}`,`LFP that wallet, ${a} sol is not a crumb`,`send it, ${a} sol just landed 💸`,`chat we have a whale in $${tk}`,`ok $${tk} is awake now`];
+const sellReact=(a,tk)=>[`who just dumped ${a} sol 💀`,`WHALE DUMP 🧻`,`paper hands just sold ${a} sol of $${tk}`,`someone dumped ${a} sol of $${tk} 🔻`,`$${tk} just ate a ${a} sol sell`,`that's a nasty dump, ${a} sol`,`jeet whale out, ${a} sol sold`,`ugh ${a} sol market sell on $${tk}`,`who sold ${a} sol at this level`,`chart gonna wick after that ${a} sol dump`];
+function reactTrade(buy,a,tk){const pool=buy?buyReact(a,tk):sellReact(a,tk);const n=2+Math.random()*2|0, used=[];
+  for(let i=0;i<n;i++){let t,k=0;do{t=R(pool)}while(used.includes(t)&&k++<8);used.push(t);
+    setTimeout(()=>comment(R(N),t),400+Math.random()*1800)}}
+function doTrade(buy,amt,tk){buy=!!buy;amt=+amt;tk=tk||R(TK);const a=fmtSol(amt);
+  if(amt>25){whaleAlert(buy,a,tk);reactTrade(buy,a,tk)}
+  else toast(buy?`someone bought ${a} SOL of $${tk}`:`someone sold ${a} SOL of $${tk}`,!buy)}
+let autoTrades=true;
+function loopT(){setTimeout(()=>{if(autoTrades)doTrade(Math.random()>.4,tradeAmt(),R(TK));loopT()},4000+Math.random()*6000)}
+function loopG(){setTimeout(()=>{const g=R(G);toast(`${R(N)} sent a ${g[0]} ${g[1]}`);loopG()},18000+Math.random()*20000)}
+function replyPool(text){const raw=String(text||''),t=' '+raw.toLowerCase()+' ',u=S.u,out=[],add=arr=>arr.forEach(x=>out.push(x));
+  const tk=(raw.match(/\$([A-Za-z]{2,10})/)||[])[1];
+  if(tk){const T='$'+tk.toUpperCase();add([
+    `@${u} ${T} is looking spicy ngl`,
+    `@${u} careful, ${T} might still dump`,
+    `@${u} I just saw flow on ${T}`,
+    `${T} with you @${u}, nfa`,
+    `@${u} ${T} could cook if volume holds`,
+    `or it rugs, but @${u} ${T} vibe is decent`,
+    `@${u} i'm watching ${T} too`,
+    `@${u} don't fade ${T} just yet`]);
+  }
+  if(/\bgm\b/.test(t))add([`@${u} gm ser, you made it`,`gm @${u} welcome to the trenches`,`@${u} gm, chart's already moving`,`gm @${u} let's have a green one`]);
+  if(/\bgn\b/.test(t)||/good night/.test(t))add([`gn @${u} don't fade the overnight candle`,`@${u} gn, I'll watch the bags`,`sleep well @${u}, trenches can wait`]);
+  if(/\b(giveaway|give away|airdrop)\b/.test(t))add([`@${u} a giveaway?? dev should see this`,`if @${u} is doing a giveaway i'm first`,`@${u} drop the rules then`,`giveaway energy @${u} let's go`]);
+  if(/\b(hello|hey|hiya|wagwan)\b/.test(t)||/(^| )hi( |\W|$)/.test(t))add([`hey @${u}, you made it`,`hi @${u} wagwan`,`@${u} welcome in`,`hello @${u} chat's been wild`]);
+  if(/\b(thanks|thank you|cheers|ty)\b/.test(t))add([`anytime @${u}`,`@${u} respect`,`np @${u}`,`@${u} that's the vibe`]);
+  if(/\b(sell|dump|jeet)\b/.test(t))add([`@${u} selling already? the wick hasn't even printed`,`don't dump on us @${u} 💀`,`@${u} taking profit is allowed ser, no shame`,`@${u} if you're trimming ok, just don't market smash it`]);
+  if(/\b(moon|lfg|send it)\b/.test(t))add([`@${u} we going with you, send it 🚀`,`moon soon @${u}, keep the bags warm`,`@${u} lfg, i'm still in`,`send it @${u} 🌕`]);
+  if(/\b(rug|rugged|honeypot)\b/.test(t))add([`@${u} don't put that on us, dev is still based... right?`,`if it rugs @${u} i'm touching grass for a week`,`@${u} don't manifest a rug in the live 😭`,`@${u} check lp and mint first, then we talk`]);
+  if(/\b(buy|ape|entry)\b/.test(t)||/what (to|should i|do i) (buy|ape)/.test(t))add([`@${u} i'm looking at the same thing ngl`,`@${u} nfa but the dip looks tasty`,`buy the dip with me @${u}? nfa`,`@${u} don't let chat pick your entry 😂`,`@${u} size small first, you can add`]);
+  if(/\?/.test(raw))add([`@${u} good q, i wish i knew too`,`no idea @${u}, watching the same candle`,`@${u} chart will answer that in 5 mins`,`honestly @${u} it's a coin flip from here`]);
+  if(!out.length)add([`@${u} facts`,`this @${u}`,`@${u} say more`,`chat heard @${u}`,`@${u} i see you`,`lmao @${u}`,`@${u} based`,`heard @${u} loud and clear`,`@${u} wagwan`,`noted @${u}`]);
+  // unique
+  return [...new Set(out)];
+}
+function scheduleReplies(text){const pool=replyPool(text);if(!pool.length)return;const n=1+Math.random()*4|0, used=[], delays=[];
+  for(let i=0;i<n&&i<pool.length;i++){let t,k=0;do{t=R(pool)}while(used.includes(t)&&k++<10);used.push(t);delays.push(1000+Math.random()*4000)}
+  delays.sort((a,b)=>a-b);used.forEach((t,i)=>setTimeout(()=>comment(R(N),t),delays[i]))}
+
+let wantMic=false,rec=null,micTO=0;
+function micSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition)}
+function setMicUI(on){const b=$('mic'),ind=$('micind');if(!b)return;b.classList.toggle('on',!!on);ind&&ind.classList.toggle('show',!!on)}
+function startMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('mic').classList.add('hid');setMicUI(false);return}
+  $('mic').classList.remove('hid');wantMic=true;
+  try{if(!rec){rec=new SR();rec.continuous=true;rec.interimResults=false;rec.lang='en-GB';
+    rec.onresult=e=>{try{const t=Array.from(e.results).slice(e.resultIndex).filter(r=>r.isFinal).map(r=>r[0].transcript).join(' ').trim();if(t)scheduleReplies(t)}catch(err){}};
+    rec.onend=()=>{if(!wantMic)return;clearTimeout(micTO);micTO=setTimeout(()=>{if(wantMic)try{rec.start()}catch(err){}},300)};
+    rec.onerror=e=>{const err=e&&e.error;if(err==='not-allowed'||err==='service-not-allowed'){wantMic=false;setMicUI(false)}else if(err!=='aborted'&&err!=='no-speech'){/* ignore */}};
+  }rec.start();setMicUI(true)}catch(err){wantMic=false;setMicUI(false)}}
+function stopMic(){wantMic=false;setMicUI(false);clearTimeout(micTO);try{rec&&rec.stop()}catch(err){}}
+
 function spark(){const w=52,h=18,n=9;let d='',x=0;
   for(let i=0;i<n;i++){const up=Math.random()>.42,body=2+Math.random()*8,y=3+Math.random()*(12-body),wt=Math.random()*3,wb=Math.random()*3,col=up?'#00ff88':'#ff4d5e';
     d+=`<rect x="${x+2.3}" y="${y-wt}" width="0.7" height="${body+wt+wb}" fill="${col}"/>`;
@@ -186,12 +273,12 @@ function fillTick(){const mk=()=>TK.map(t=>{const up=Math.random()>.48,chg=(0.2+
 async function cam(){try{stream&&stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:face},audio:false});$('v').srcObject=stream;$('v').className=face=='user'?'m':'';$('v').style.display='block'}catch(e){$('v').style.display='none'}}
 $('start').onclick=()=>{$('start').remove();const de=document.documentElement;(de.requestFullscreen||de.webkitRequestFullscreen||(()=>{})).call(de);cam();t0=Date.now();pickRamp();
 setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('tm').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
-spark();setInterval(spark,3200);setTimeout(loopC,800);loopV();loopG()};
+spark();setInterval(spark,3200);setTimeout(loopC,800);loopV();loopG();loopT();startMic()};
 fillTick();
 $('flip').onclick=e=>{e.stopPropagation();face=face=='user'?'environment':'user';cam()};
-document.addEventListener('pointerdown',e=>{if(e.target.closest('#bar,#set,#flip,#start,#live,#pill'))return;floater(e.clientX-14,e.clientY-14)});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#bar,#set,#flip,#mic,#start,#live,#pill'))return;floater(e.clientX-14,e.clientY-14)});
 $('hb').onclick=()=>{for(let i=0;i<4;i++)setTimeout(floater,i*120)};
-$('bar').onsubmit=e=>{e.preventDefault();const v=$('say').value.trim();if(v)comment(S.u,v,true);$('say').value='';$('say').blur()};
+$('bar').onsubmit=e=>{e.preventDefault();const v=$('say').value.trim();if(v){comment(S.u,v,true);scheduleReplies(v)}$('say').value='';$('say').blur()};
 const openSet=()=>{$('sU').value=S.u;$('sMin').value=S.min;$('sMax').value=S.max;$('sS').value=S.sp;$('sX').value=S.x;$('set').style.display='flex'};
 $('pill').onclick=openSet;let lp;const L=$('live');L.addEventListener('pointerdown',()=>lp=setTimeout(openSet,700));['pointerup','pointerleave','pointercancel'].forEach(k=>L.addEventListener(k,()=>clearTimeout(lp)));
 L.oncontextmenu=e=>e.preventDefault();
@@ -199,6 +286,8 @@ $('sv').onclick=()=>{S.u=$('sU').value.trim()||'anon_degen';let mn=Math.max(1,+$
 ls.setItem(K.u,S.u);ls.setItem(K.min,String(S.min));ls.setItem(K.max,String(S.max));ls.setItem(K.sp,String(S.sp));ls.setItem(K.x,S.x);
 if(ramped){viewers=Math.max(S.min,Math.min(S.max,viewers));showV()}else{const span=S.max-S.min;rampTarget=Math.round(S.min+span*(0.2+Math.random()*0.6))}
 paintUser();$('set').style.display='none'};
+$('mic').onclick=e=>{e.stopPropagation();if(wantMic)stopMic();else startMic()};
+window.__degen={forceTrade:doTrade,setAutoTrades:v=>{autoTrades=!!v},replyTo:scheduleReplies,startMic,stopMic};
 document.addEventListener('gesturestart',e=>e.preventDefault());
 </script>
 </body>
