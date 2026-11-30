@@ -210,20 +210,24 @@ function rain(emojis,n){rainT.forEach(t=>t.remove());rainT=[];
     el.style.setProperty('--dx',(Math.random()*80-40)+'px');el.style.setProperty('--rot',(200+Math.random()*280)+'deg');
     el.style.animationDelay=(Math.random()*0.35)+'s';document.body.appendChild(el);rainT.push(el);setTimeout(()=>el.remove(),2200)}}
 let whaleT;
-function whaleAlert(buy,a,tk){const f=$('flash'),w=$('whale');
+function whaleAlert(buy,a,tk,who){const f=$('flash'),w=$('whale');
   f.className=buy?'buy':'sell';w.className=(buy?'buy':'sell')+' show';
-  w.textContent=buy?`WHALE BUY ${a} SOL of $${tk}`:`WHALE SELL ${a} SOL of $${tk}`;
+  w.textContent=(buy?`WHALE BUY ${a} SOL of $${tk}`:`WHALE SELL ${a} SOL of $${tk}`)+(who?` by ${who}`:'');
   rain(buy?['🚀','🚀','💸','💵','💰','💎']:['🧻','🔻','📉','💥','💦'],26+Math.random()*10|0);
   if(buy)for(let i=0;i<8;i++)setTimeout(()=>floater(Math.random()*innerWidth,80+Math.random()*180),i*80);
   clearTimeout(whaleT);whaleT=setTimeout(()=>{f.className='';w.className='';},2800)}
 const buyReact=(a,tk)=>[`WHALE ALERT 🐳`,`someone just aped ${a} sol of $${tk} 🚀`,`who just bought ${a} sol 👀`,`follow that wallet lmao`,`$${tk} just got a ${a} sol bag`,`that's a proper whale buy on $${tk}`,`LFP that wallet, ${a} sol is not a crumb`,`send it, ${a} sol just landed 💸`,`chat we have a whale in $${tk}`,`ok $${tk} is awake now`];
 const sellReact=(a,tk)=>[`who just dumped ${a} sol 💀`,`WHALE DUMP 🧻`,`paper hands just sold ${a} sol of $${tk}`,`someone dumped ${a} sol of $${tk} 🔻`,`$${tk} just ate a ${a} sol sell`,`that's a nasty dump, ${a} sol`,`jeet whale out, ${a} sol sold`,`ugh ${a} sol market sell on $${tk}`,`who sold ${a} sol at this level`,`chart gonna wick after that ${a} sol dump`];
-function reactTrade(buy,a,tk){const pool=buy?buyReact(a,tk):sellReact(a,tk);const n=2+Math.random()*2|0, used=[];
+function reactTrade(buy,a,tk,who){const pool=buy?buyReact(a,tk):sellReact(a,tk);if(who)pool.push(buy?`${who} is a menace 🐳`:`${who} really just dumped that 💀`,buy?`follow ${who} rn`:`${who} paper hands confirmed`);const n=2+Math.random()*2|0, used=[];
   for(let i=0;i<n;i++){let t,k=0;do{t=R(pool)}while(used.includes(t)&&k++<8);used.push(t);
     setTimeout(()=>comment(R(N),t),400+Math.random()*1800)}}
-function doTrade(buy,amt,tk){buy=!!buy;amt=+amt;tk=tk||R(TTK);const a=fmtSol(amt);
-  if(amt>25){whaleAlert(buy,a,tk);reactTrade(buy,a,tk)}
-  else toast(buy?`someone bought ${a} SOL of $${tk}`:`someone sold ${a} SOL of $${tk}`,!buy)}
+const TP1=['sat','sol','eth','moon','degen','whale','chad','ape','based','alpha','gm','wagmi','pump','candle','wick','bag','dip','send','giga','turbo','lambo','ser','anon','onchain','block','hodl','stack','gwei','lev','bull'];
+const TP2=['maxi','lord','king','hunter','sniper','goblin','wizard','bandit','monk','chad','printer','farmer','surfer','pilot','boss','trader','enjoyer','merchant','ninja','queen','bro','kid','shark','baron','dad','gremlin'];
+function trader(){const r=Math.random(),a=R(TP1),b=R(TP2),n=(Math.random()*999|0);
+ if(r<.25)return a+'_'+b+(Math.random()<.5?n:'');if(r<.45)return a+b.charAt(0).toUpperCase()+b.slice(1)+'.sol';if(r<.6)return '0x'+a+b.slice(0,3);if(r<.75)return a+b+'.eth';if(r<.9)return b+'_of_'+a;return a+'_'+n+'x'}
+function doTrade(buy,amt,tk){buy=!!buy;amt=+amt;tk=tk||R(TTK);const a=fmtSol(amt);const who=trader();
+  if(amt>25){whaleAlert(buy,a,tk,who);reactTrade(buy,a,tk,who)}
+  else toast(buy?`${who} bought ${a} SOL of $${tk}`:`${who} sold ${a} SOL of $${tk}`,!buy)}
 let autoTrades=true;
 function loopT(){setTimeout(()=>{if(autoTrades)doTrade(Math.random()>.4,tradeAmt(),R(TTK));loopT()},4000+Math.random()*6000)}
 function loopG(){setTimeout(()=>{const g=R(G);toast(`${R(N)} sent a ${g[0]} ${g[1]}`);loopG()},18000+Math.random()*20000)}
