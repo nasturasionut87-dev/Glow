@@ -389,13 +389,19 @@ function spark(){const w=52,h=18,n=9;let d='',x=0;
   $('sp').innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${d}</svg>`}
 function fillTick(){const mk=()=>TK.map(t=>{const up=Math.random()>.48,chg=(0.2+Math.random()*38).toFixed(1);return `<span><b>$${t}</b><span class="${up?'up':'dn'}">${up?'▲':'▼'} ${up?'+':'-'}${chg}%</span></span>`}).join('');
   $('ticki').innerHTML=mk()+mk()}
-async function cam(){try{stream&&stream.getVideoTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1280}},audio:false});$('v').srcObject=stream;$('v').className=face=='user'?'m':'';$('v').style.display='block'}catch(e){$('v').style.display='none'}}
-$('start').onclick=()=>{$('start').remove();const de=document.documentElement;(de.requestFullscreen||de.webkitRequestFullscreen||(()=>{})).call(de);startMic();cam();t0=Date.now();pickRamp();
+async function getCam(c){return navigator.mediaDevices.getUserMedia({video:c,audio:false})}
+async function cam(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}stream=null;
+const tries=[{facingMode:face,width:{ideal:1280}},{facingMode:face},true];
+for(let a=0;a<2&&!stream;a++){for(const c of tries){try{stream=await getCam(c);break}catch(e){if(e&&(e.name==='NotAllowedError'||e.name==='PermissionDeniedError')){a=9;break}}}if(!stream)await new Promise(r=>setTimeout(r,700))}
+const v=$('v');if(!stream){v.style.display='none';camRetry(true);return false}
+camRetry(false);v.muted=true;v.setAttribute('playsinline','');v.srcObject=stream;v.className=face=='user'?'m':'';v.style.display='block';try{await v.play()}catch(e){}return true}
+function camRetry(show){let b=$('camfix');if(!show){if(b)b.remove();return}if(b)return;b=document.createElement('button');b.id='camfix';b.textContent='📷 tap to turn camera on';b.style.cssText='position:fixed;left:50%;top:42%;transform:translateX(-50%);z-index:60;padding:12px 18px;border-radius:14px;border:1px solid #00ff88;background:#0b0f14cc;color:#00ff88;font:600 15px system-ui';b.onclick=async e=>{e.stopPropagation();b.textContent='starting camera…';const ok=await cam();if(ok&&wantMic){stopMic();setTimeout(startMic,400)}else if(!ok)b.textContent='📷 camera blocked: allow it in browser settings, then tap'};document.body.appendChild(b)}
+$('start').onclick=async()=>{$('start').remove();const de=document.documentElement;try{(de.requestFullscreen||de.webkitRequestFullscreen||(()=>{})).call(de)}catch(e){}await cam();setTimeout(startMic,500);t0=Date.now();pickRamp();
 setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('tm').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
 spark();setInterval(spark,3200);setTimeout(loopC,800);loopV();loopG();loopT()};
 fillTick();
 $('flip').onclick=e=>{e.stopPropagation();face=face=='user'?'environment':'user';cam()};
-document.addEventListener('pointerdown',e=>{if(e.target.closest('#bar,#set,#flip,#mic,#micbox,#start,#live,#pill'))return;floater(e.clientX-14,e.clientY-14)});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#bar,#set,#flip,#mic,#micbox,#start,#live,#pill,#camfix'))return;floater(e.clientX-14,e.clientY-14)});
 $('hb').onclick=()=>{for(let i=0;i<4;i++)setTimeout(floater,i*120)};
 $('bar').onsubmit=e=>{e.preventDefault();const v=$('say').value.trim();if(v){comment(S.u,v,true);scheduleReplies(v)}$('say').value='';$('say').blur()};
 const openSet=()=>{$('sU').value=S.u;$('sMin').value=S.min;$('sMax').value=S.max;$('sS').value=S.sp;$('sX').value=S.x;$('sHeard').checked=!!S.heard;$('set').style.display='flex'};
