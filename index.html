@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000">
+<title>Glow</title><style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#000;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;color:#fff;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#bg{position:fixed;inset:0;background:radial-gradient(circle at 30% 20%,#4b2a6b,#1a1030 50%,#05040a)}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+video.m{transform:scaleX(-1)}
+#shade{position:fixed;inset:0;background:linear-gradient(#0008,#0000 18%,#0000 55%,#000a);pointer-events:none}
+#top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;display:flex;align-items:center;gap:8px;z-index:5}
+#pill{display:flex;align-items:center;gap:8px;background:#0006;border-radius:30px;padding:4px 12px 4px 4px}
+#av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff8a3d,#ff3d8b);display:flex;align-items:center;justify-content:center;font-weight:700}
+#un{font-weight:600;font-size:14px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#live{background:#ff2d55;font-weight:800;font-size:12px;padding:4px 8px;border-radius:6px;animation:p 1.4s infinite;letter-spacing:.5px}
+@keyframes p{50%{box-shadow:0 0 0 6px #ff2d5500;opacity:.8}0%{box-shadow:0 0 0 0 #ff2d5599}}
+.chip{background:#0006;font-size:12px;padding:5px 9px;border-radius:14px;display:flex;align-items:center;gap:4px}
+#brand{margin-left:auto;font-weight:800;font-size:15px;background:linear-gradient(90deg,#ffd36b,#ff6bd3);-webkit-background-clip:text;color:transparent}
+#flip{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 56px);z-index:5;background:#0006;border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px}
+#feed{position:fixed;left:10px;right:80px;bottom:calc(env(safe-area-inset-bottom) + 66px);height:42vh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask-image:linear-gradient(transparent,#000 35%);mask-image:linear-gradient(transparent,#000 35%);z-index:4;pointer-events:none}
+.c{display:flex;gap:8px;align-items:flex-start;margin-top:8px;animation:in .3s ease-out;text-shadow:0 1px 2px #000a}
+@keyframes in{from{transform:translateY(14px);opacity:0}}
+.ci{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.cn{font-size:12px;opacity:.75;font-weight:600}.ct{font-size:14px;line-height:1.25}
+.j{font-size:13px;opacity:.8;background:#fff2;border-radius:12px;padding:3px 10px;align-self:flex-start;margin-top:8px;animation:in .3s}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:8px;z-index:5}
+#say{flex:1;background:#fff2;border:1px solid #fff3;border-radius:22px;color:#fff;padding:11px 16px;font-size:16px;outline:0}
+#say::placeholder{color:#fffa}
+#bar button{background:#fff2;border:0;color:#fff;border-radius:50%;width:44px;font-size:20px}
+.h{position:fixed;z-index:6;font-size:28px;pointer-events:none;animation:fl 2.4s ease-out forwards}
+@keyframes fl{to{transform:translate(var(--dx),-280px) scale(1.4);opacity:0}}
+#gift{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 64px);z-index:6;background:linear-gradient(90deg,#ff3d8bdd,#ff8a3d00);padding:7px 40px 7px 10px;border-radius:20px;font-size:14px;font-weight:600;transform:translateX(-120%);transition:transform .4s}
+#gift.s{transform:none}
+#start{position:fixed;inset:0;z-index:20;background:radial-gradient(circle,#2b1745,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#start b{font-size:46px;background:linear-gradient(90deg,#ffd36b,#ff6bd3);-webkit-background-clip:text;color:transparent}
+#start div{background:#ff2d55;padding:14px 34px;border-radius:30px;font-weight:700;font-size:18px}
+#set{position:fixed;inset:0;z-index:30;background:#000c;display:none;align-items:center;justify-content:center;padding:20px}
+#set .b{background:#1c1726;border-radius:16px;padding:18px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+#set input,#set textarea{width:100%;background:#2c2538;border:0;color:#fff;border-radius:8px;padding:9px;font-size:16px;-webkit-user-select:text;user-select:text}
+#set textarea{height:110px}#set button{background:#ff2d55;border:0;color:#fff;border-radius:10px;padding:11px;font-weight:700;font-size:15px}
+</style></head><body>
+<div id="bg"></div><video id="v" class="m" autoplay playsinline muted></video><div id="shade"></div>
+<div id="top"><div id="pill"><div id="av">G</div><div id="un"></div></div><div id="live">LIVE</div>
+<div class="chip">👁 <span id="vc">12</span></div><div class="chip" id="tm">00:00</div><div id="brand">Glow</div></div>
+<button id="flip" aria-label="flip">⟳</button>
+<div id="gift"></div><div id="feed"></div>
+<form id="bar"><input id="say" placeholder="Say something…" autocomplete="off" enterkeyhint="send"><button type="button" id="hb">❤️</button></form>
+<div id="start"><b>Glow</b><p style="opacity:.7">ready to go live?</p><div>Tap to start</div></div>
+<div id="set"><div class="b"><b style="font-size:17px">Settings</b>
+<label>Username<input id="sU"></label><label>Viewer cap<input id="sC" type="number"></label>
+<label>Comment speed (0.5 slow – 3 fast)<input id="sS" type="number" step="0.1"></label>
+<label>Custom comments (one per line)<textarea id="sX"></textarea></label><button id="sv">Save</button></div></div>
+<script>
+const C=`just joined 👋|where are you rn?|lol the lighting|say hi to me pls|first time catching you live|who's that behind you 😂|heyyy|omg ur live!!|hiii from manchester|wagwan|yooo|hello from leeds 👋|what we sayin|this is so random lol|love this 😍|ur so funny|can u say my name|shout out pls 🙏|whats the plan tonight|where's this??|is that london?|bruv 😂😂|nahhh|im dead 💀|💀💀💀|😂😂😂|🔥🔥|❤️❤️❤️|ur vibe is unreal|tell ur mate i said hi|whos ur friend?|mate the background 😭|turn the camera round|can u show us around|been waiting for u to go live|notifs on 🔔|first!!|second lol|late as usual 😅|just got home from work, perfect timing|sound is a bit quiet|cant hear u properly|ok now i can hear u|wifi dying sorry|whats ur outfit from?|love the jacket|where'd u get the hoodie|ur hair looks sick|glow up fr ✨|this app is mad|how long u live for?|stay on longer pls|dont go yet|is it raining there|its freezing here|weather is grim innit|having my tea watching this|eating chips rn lol|cuppa and this 🫖|someone pls explain whats going on|whats happening lol|context??|i just tuned in what did i miss|u guys are chaos 😂|pls do a q&a|q: fav food?|q: tea or coffee|whats ur star sign|team pineapple pizza 🍍|whos winning tonight?|did u watch the match|up the toon ⚫⚪|arsenal fans where u at|united are cooked|city again innit|lmaooo|lmao|haha|hahahaha|bro what 😭|nooo way|stoppp|yesss|facts|real|so true|same tbh|honestly same|literally me|me fr|this is the content i signed up for|10/10|w stream|massive W|L lighting tho jk|ur camera is so clear|what phone u got|iphone or android?|zoom in lol|wave at the camera 👋|do a spin|dance!!|play some music|what song is this|tune 🎶|turn it up|whos the guy in the back 👀|ur friends look fun|say hi to everyone|hi everyone 👋|hiii chat|chat is moving fast|so many people here|viewers going up 📈|look at the viewers omg|ur blowing up|famous now 😎|remember us when ur famous|can i get a follow back|followed 💕|just followed u|sent u a dm|check ur dms|reply to my message lol|miss u!!|we need to link up soon|when we going out|come to brighton|come to birmingham pls|any glasgow people?|cardiff here 🏴|liverpool in the chat|essex massive|east london stand up|south london innit|from bristol 👋|watching from dublin ☘️|watching from spain 🇪🇸|watching on my break|supposed to be revising lol|meant to be asleep 😴|its so late why am i here|can u do this every week|ur the best|love u lot|wholesome|aww cute|ur so pretty|lookin good|drip check 💧|where u off to after|is it ur bday?|happy birthday!!! 🎂|whats the occasion|celebrating something?|cheers 🥂|whats in the cup 👀|thats not water 😂|behave|oi oi|calm down 😂|cheeky|ur actually hilarious|i cant breathe 😂|my mum is watching with me lol|my sister says hi|my cat is watching too 🐱|whos dog is that??|wait is that a dog 🐶|show the dog!!|go on then|do it do it|dareee|chat dared u|ok but why tho|thats wild|unreal|mad ting|no chance|swear down?|deadass?|actually crying|grwm next time pls|do a storytime|tell the story again|whats the tea ☕|spill|we need answers|lol ur face|that reaction 😂|again again|replay that|screenshotted 📸|clipping this|pls dont end|ok im staying till the end|hii again lol|back sorry phone died|helloooo|hiya|heya|alright?|you good?|how r u|ive been watching for ages|been here since the start|og viewer 😤|love from the chat 💖|sending love|have fun!!|enjoy ur night|stay safe x|xx|xoxo|gn everyone|bye bye 👋`.split('|');
+const N=`jordan.m_99|chloe_xo|deanoo7|its_priya|liam.k|mo_salahhh_fan|ellie.rose_|tomh_23|amz.j|kai.wright|sophiee_b|ryanwatts_|jade.xx|harvey_m10|lucyloo_|nathan.d__|aisha.k01|callum_jj|megan.t|ben_o_sull|zara.mxo|jake.fry|niamh_c|olly.pk|hannahh.r|danny_b07|freya.lou|sam_whit|tasha.v|reece_99x|georgiaa.m|connor_mck|ruby.k_|josh.t4|leah_rose|kieran.w|mia.sx|alfie_7|imogen.p|tyler_jb|poppy.h|ethann_|grace.ellis|joe_bloggz|katie.m_x|lewis_d22|abbie.f|marcus.o|fatima_z|dan.the.man|holly_ann|jamie.r|millie.b_|aaron_k8|chantelle.x|owen.p|beth_wh|zak_ali|evie.j|charlie_bx|yasmin.r|luke.s97|amelia_t|harry.g_|sian.l|rhys_jones1|lauren.k|adam_99|tia.marie|max.pow|courtney.s|jacob_lk|shannon.o|nico.r|emily_jx|toby.w|sasha_b|kyle.m|bella.ruth|hamza.k|lily.ann_|sean_obr|naomi.d|finn_h|abi.chow|leon.m|rosie_p|dylan.e|precious.o|archie_b|esme.lu|mason.t_|keira_x|riz_khan|jess.palmer|elliot.c|demi.l|ollie_bb|sana.m|brandon_k|talia.r|stevo_44|gemma.w|ross.mc|ayesha_j|cam.b|lottie.f|joel_x|nadia.h|billy.r|carys.e|jay.mills|anya_k|declan.f|tilly.b|kofi.a|maisie_m|craig.t|ruthie.o|deano.p|lexi_g|ash.r|phoebe.j|vinny_c|eva.s`.split('|');
+const G=[['Rose','🌹'],['Sparkle','✨'],['Glow Star','🌟'],['Doughnut','🍩'],['Rocket','🚀'],['Crown','👑'],['Teddy','🧸'],['Fireball','🔥'],['Sunbeam','☀️'],['Disco Ball','🪩']];
+const COL=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#38d9a9','#4dabf7','#9775fa','#f783ac','#e599f7','#63e6be'];
+const $=id=>document.getElementById(id),R=a=>a[Math.random()*a.length|0],ls=localStorage;
+let S={u:ls.u||'your_name',cap:+ls.cap||2400,sp:+ls.sp||1,x:ls.x||''};
+const pool=()=>C.concat(S.x.split('\n').map(s=>s.trim()).filter(Boolean));
+$('un').textContent=S.u;$('av').textContent=S.u[0].toUpperCase();
+let recent=[],viewers=12,t0,face='user',stream;
+function add(el){const f=$('feed');f.appendChild(el);while(f.children.length>30)f.firstChild.remove()}
+function comment(name,text){const d=document.createElement('div');d.className='c';const c=COL[[...name].reduce((a,b)=>a+b.charCodeAt(0),0)%COL.length];
+d.innerHTML=`<div class="ci" style="background:${c}">${name[0].toUpperCase()}</div><div><div class="cn"></div><div class="ct"></div></div>`;
+d.querySelector('.cn').textContent=name;d.querySelector('.ct').textContent=text;add(d)}
+function nextC(){const p=pool();let t,i=0;do{t=R(p)}while(recent.includes(t)&&i++<50);recent.push(t);if(recent.length>40)recent.shift();return t}
+function heart(x,y){const h=document.createElement('div');h.className='h';h.textContent=R(['❤️','💖','💕','💗','🧡','💜']);
+h.style.left=(x??innerWidth-60+Math.random()*30)+'px';h.style.top=(y??innerHeight-120)+'px';h.style.setProperty('--dx',(Math.random()*80-40)+'px');document.body.appendChild(h);setTimeout(()=>h.remove(),2500)}
+function loopC(){const r=Math.random();if(r<.1){const d=document.createElement('div');d.className='j';d.textContent=R(N)+' joined';add(d)}else comment(R(N),nextC());
+if(Math.random()<.3)for(let i=0;i<1+Math.random()*3;i++)setTimeout(heart,i*150);
+setTimeout(loopC,(1500+Math.random()*2500)/S.sp)}
+function loopV(){const room=S.cap-viewers;let d=Math.random()<.18?-(1+Math.random()*4|0):Math.ceil(Math.random()*Math.max(1,room*.02)+Math.random()*3);
+if(viewers>=S.cap)d=Math.round(Math.random()*10-6);viewers=Math.max(5,Math.min(S.cap,viewers+d));$('vc').textContent=viewers.toLocaleString('en-GB');setTimeout(loopV,800+Math.random()*1500)}
+function loopG(){setTimeout(()=>{const g=R(G),e=$('gift');e.textContent=`${R(N)} sent a ${g[0]} ${g[1]}`;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),3000);loopG()},15000+Math.random()*25000)}
+async function cam(){try{stream&&stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:face},audio:false});$('v').srcObject=stream;$('v').className=face=='user'?'m':''}catch(e){$('v').style.display='none'}}
+$('start').onclick=()=>{$('start').remove();const de=document.documentElement;(de.requestFullscreen||de.webkitRequestFullscreen||(()=>{})).call(de);cam();t0=Date.now();
+setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('tm').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);setTimeout(loopC,800);loopV();loopG()};
+$('flip').onclick=e=>{e.stopPropagation();face=face=='user'?'environment':'user';cam()};
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#bar,#set,#flip,#start,#live,#pill'))return;heart(e.clientX-14,e.clientY-14)});
+$('hb').onclick=()=>{for(let i=0;i<4;i++)setTimeout(heart,i*120)};
+$('bar').onsubmit=e=>{e.preventDefault();const v=$('say').value.trim();if(v)comment(S.u,v);$('say').value='';$('say').blur()};
+const openSet=()=>{$('sU').value=S.u;$('sC').value=S.cap;$('sS').value=S.sp;$('sX').value=S.x;$('set').style.display='flex'};
+$('pill').onclick=openSet;let lp;const L=$('live');L.addEventListener('pointerdown',()=>lp=setTimeout(openSet,700));['pointerup','pointerleave','pointercancel'].forEach(k=>L.addEventListener(k,()=>clearTimeout(lp)));
+L.oncontextmenu=e=>e.preventDefault();
+$('sv').onclick=()=>{S.u=$('sU').value.trim()||'your_name';S.cap=Math.max(20,+$('sC').value||2400);S.sp=Math.min(3,Math.max(.5,+$('sS').value||1));S.x=$('sX').value;
+Object.assign(ls,{u:S.u,cap:S.cap,sp:S.sp,x:S.x});$('un').textContent=S.u;$('av').textContent=S.u[0].toUpperCase();$('set').style.display='none'};
+document.addEventListener('gesturestart',e=>e.preventDefault());
+</script></body></html>
