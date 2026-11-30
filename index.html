@@ -1,89 +1,205 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000">
-<title>Glow</title><style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Degen Live">
+<meta name="application-name" content="Degen Live">
+<meta name="theme-color" content="#06140c">
+<meta name="description" content="Degen Live">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Degen%20Live%22%2C%22short_name%22%3A%22Degen%20Live%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2306140c%22%2C%22theme_color%22%3A%22%2306140c%22%7D">
+<title>Degen Live</title>
+<style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#000;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;color:#fff;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-#bg{position:fixed;inset:0;background:radial-gradient(circle at 30% 20%,#4b2a6b,#1a1030 50%,#05040a)}
+html,body{height:100%;overflow:hidden;background:#050806;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e8ffe8;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#bg{position:fixed;inset:0;background:
+  radial-gradient(circle at 20% 0%,#0d2a18 0%,#06140c 42%,#030805 100%);
+}
+#bg::after{content:"";position:absolute;inset:0;opacity:.18;background:
+  linear-gradient(rgba(0,255,136,.06) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,255,136,.05) 1px,transparent 1px);
+  background-size:28px 28px;pointer-events:none}
 video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
 video.m{transform:scaleX(-1)}
-#shade{position:fixed;inset:0;background:linear-gradient(#0008,#0000 18%,#0000 55%,#000a);pointer-events:none}
-#top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;display:flex;align-items:center;gap:8px;z-index:5}
-#pill{display:flex;align-items:center;gap:8px;background:#0006;border-radius:30px;padding:4px 12px 4px 4px}
-#av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff8a3d,#ff3d8b);display:flex;align-items:center;justify-content:center;font-weight:700}
-#un{font-weight:600;font-size:14px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#live{background:#ff2d55;font-weight:800;font-size:12px;padding:4px 8px;border-radius:6px;animation:p 1.4s infinite;letter-spacing:.5px}
-@keyframes p{50%{box-shadow:0 0 0 6px #ff2d5500;opacity:.8}0%{box-shadow:0 0 0 0 #ff2d5599}}
-.chip{background:#0006;font-size:12px;padding:5px 9px;border-radius:14px;display:flex;align-items:center;gap:4px}
-#brand{margin-left:auto;font-weight:800;font-size:15px;background:linear-gradient(90deg,#ffd36b,#ff6bd3);-webkit-background-clip:text;color:transparent}
-#flip{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 56px);z-index:5;background:#0006;border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px}
-#feed{position:fixed;left:10px;right:80px;bottom:calc(env(safe-area-inset-bottom) + 66px);height:42vh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask-image:linear-gradient(transparent,#000 35%);mask-image:linear-gradient(transparent,#000 35%);z-index:4;pointer-events:none}
-.c{display:flex;gap:8px;align-items:flex-start;margin-top:8px;animation:in .3s ease-out;text-shadow:0 1px 2px #000a}
+#shade{position:fixed;inset:0;background:linear-gradient(#020805cc,#0000 20%,#0000 52%,#020805e6);pointer-events:none}
+#tick{position:fixed;left:0;right:0;top:0;z-index:5;height:calc(env(safe-area-inset-top) + 22px);padding-top:env(safe-area-inset-top);background:#020805e6;border-bottom:1px solid #00ff8840;display:flex;align-items:stretch;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.02em}
+#tickbrand{flex:none;display:flex;align-items:center;gap:4px;padding:0 8px;color:#00ff88;font-weight:800;font-size:11px;border-right:1px solid #00ff8840;text-shadow:0 0 8px #00ff8866}
+#tickclip{flex:1;overflow:hidden}
+#ticki{display:inline-flex;gap:22px;padding:3px 0;animation:mar 28s linear infinite;will-change:transform}
+#ticki span{display:inline-flex;gap:6px;align-items:center}
+#ticki .up{color:#00ff88}#ticki .dn{color:#ff4d5e}
+#ticki b{color:#c8ffd8;font-weight:700}
+@keyframes mar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#top{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 24px);padding:8px 10px 0;display:flex;align-items:center;gap:6px;z-index:5}
+#pill{display:flex;align-items:center;gap:8px;background:#021109b3;border:1px solid #00ff8840;border-radius:30px;padding:3px 11px 3px 3px;box-shadow:0 0 12px #00ff8822}
+#av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#063,#00ff88);color:#03140a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;border:1px solid #00ff88aa}
+#un{font-weight:650;font-size:13px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+#live{background:#00ff88;color:#03140a;font-weight:800;font-size:11px;padding:5px 9px;border-radius:999px;animation:p 1.4s infinite;letter-spacing:.8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@keyframes p{0%{box-shadow:0 0 0 0 #00ff8899}70%{box-shadow:0 0 0 7px #00ff8800;opacity:.85}}
+.chip{background:#021109b3;border:1px solid #00ff8833;font-size:11px;padding:4px 8px;border-radius:12px;display:flex;align-items:center;gap:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+#sp{display:flex;align-items:center;height:18px}
+#flip{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 70px);z-index:5;background:#021109b3;border:1px solid #00ff8844;color:#00ff88;width:40px;height:40px;border-radius:50%;font-size:18px;box-shadow:0 0 10px #00ff8822}
+#feed{position:fixed;left:10px;right:76px;bottom:calc(env(safe-area-inset-bottom) + 66px);height:42vh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask-image:linear-gradient(transparent,#000 32%);mask-image:linear-gradient(transparent,#000 32%);z-index:4;pointer-events:none}
+.c{display:flex;gap:8px;align-items:flex-start;margin-top:7px;animation:in .3s ease-out}
 @keyframes in{from{transform:translateY(14px);opacity:0}}
-.ci{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-.cn{font-size:12px;opacity:.75;font-weight:600}.ct{font-size:14px;line-height:1.25}
-.j{font-size:13px;opacity:.8;background:#fff2;border-radius:12px;padding:3px 10px;align-self:flex-start;margin-top:8px;animation:in .3s}
+.bubble{background:#021109c4;border:1px solid #00ff8848;border-radius:12px;padding:5px 9px 6px;box-shadow:0 0 10px #00ff8828;max-width:100%}
+.ci{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-top:2px;border:1px solid #ffffff22}
+.cn{font-size:11px;opacity:.8;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.bdg{font-size:9px;font-weight:800;letter-spacing:.3px;padding:1px 5px;border-radius:999px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.bdg.wh{background:#00ff8826;color:#00ff88;border:1px solid #00ff8866}
+.bdg.jt{background:#ff4d5e26;color:#ff8a96;border:1px solid #ff4d5e66}
+.bdg.dm{background:#7ad7ff26;color:#9ee7ff;border:1px solid #7ad7ff66}
+.ct{font-size:13.5px;line-height:1.3;text-shadow:0 1px 2px #000a}
+.j{font-size:12px;color:#9fffc0;background:#00ff8818;border:1px solid #00ff8840;border-radius:12px;padding:3px 10px;align-self:flex-start;margin-top:7px;animation:in .3s;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 #bar{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:8px;z-index:5}
-#say{flex:1;background:#fff2;border:1px solid #fff3;border-radius:22px;color:#fff;padding:11px 16px;font-size:16px;outline:0}
-#say::placeholder{color:#fffa}
-#bar button{background:#fff2;border:0;color:#fff;border-radius:50%;width:44px;font-size:20px}
-.h{position:fixed;z-index:6;font-size:28px;pointer-events:none;animation:fl 2.4s ease-out forwards}
+#say{flex:1;background:#021109cc;border:1px solid #00ff8855;border-radius:22px;color:#e8ffe8;padding:11px 16px;font-size:16px;outline:0;box-shadow:0 0 10px #00ff8818}
+#say::placeholder{color:#9fffc099}
+#bar button{background:#021109cc;border:1px solid #00ff8855;color:#00ff88;border-radius:50%;width:44px;font-size:18px;box-shadow:0 0 10px #00ff8822}
+.h{position:fixed;z-index:6;font-size:28px;pointer-events:none;animation:fl 2.4s ease-out forwards;filter:drop-shadow(0 0 6px #00ff8866)}
 @keyframes fl{to{transform:translate(var(--dx),-280px) scale(1.4);opacity:0}}
-#gift{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 64px);z-index:6;background:linear-gradient(90deg,#ff3d8bdd,#ff8a3d00);padding:7px 40px 7px 10px;border-radius:20px;font-size:14px;font-weight:600;transform:translateX(-120%);transition:transform .4s}
+#gift{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 78px);z-index:6;background:linear-gradient(90deg,#00ff88dd,#00ff8800);color:#03140a;padding:7px 40px 7px 10px;border-radius:20px;font-size:13px;font-weight:700;transform:translateX(-120%);transition:transform .4s;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-width:80%}
+#gift.sell{background:linear-gradient(90deg,#ff4d5edd,#ff4d5e00);color:#fff}
 #gift.s{transform:none}
-#start{position:fixed;inset:0;z-index:20;background:radial-gradient(circle,#2b1745,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
-#start b{font-size:46px;background:linear-gradient(90deg,#ffd36b,#ff6bd3);-webkit-background-clip:text;color:transparent}
-#start div{background:#ff2d55;padding:14px 34px;border-radius:30px;font-weight:700;font-size:18px}
+#start{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 30%,#0d2a18,#030805 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#start .logo{display:flex;align-items:center;gap:10px}
+#start b{font-size:40px;color:#00ff88;letter-spacing:.5px;text-shadow:0 0 18px #00ff8866;font-weight:800}
+#start p{opacity:.7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#9fffc0}
+#start .go{background:#00ff88;color:#03140a;padding:14px 34px;border-radius:30px;font-weight:800;font-size:17px;box-shadow:0 0 22px #00ff8866}
 #set{position:fixed;inset:0;z-index:30;background:#000c;display:none;align-items:center;justify-content:center;padding:20px}
-#set .b{background:#1c1726;border-radius:16px;padding:18px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px;font-size:14px}
-#set input,#set textarea{width:100%;background:#2c2538;border:0;color:#fff;border-radius:8px;padding:9px;font-size:16px;-webkit-user-select:text;user-select:text}
-#set textarea{height:110px}#set button{background:#ff2d55;border:0;color:#fff;border-radius:10px;padding:11px;font-weight:700;font-size:15px}
-</style></head><body>
-<div id="bg"></div><video id="v" class="m" autoplay playsinline muted></video><div id="shade"></div>
-<div id="top"><div id="pill"><div id="av">G</div><div id="un"></div></div><div id="live">LIVE</div>
-<div class="chip">👁 <span id="vc">12</span></div><div class="chip" id="tm">00:00</div><div id="brand">Glow</div></div>
-<button id="flip" aria-label="flip">⟳</button>
-<div id="gift"></div><div id="feed"></div>
-<form id="bar"><input id="say" placeholder="Say something…" autocomplete="off" enterkeyhint="send"><button type="button" id="hb">❤️</button></form>
-<div id="start"><b>Glow</b><p style="opacity:.7">ready to go live?</p><div>Tap to start</div></div>
-<div id="set"><div class="b"><b style="font-size:17px">Settings</b>
-<label>Username<input id="sU"></label><label>Viewer cap<input id="sC" type="number"></label>
+#set .b{background:#07140e;border:1px solid #00ff8848;border-radius:16px;padding:18px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px;font-size:14px;box-shadow:0 0 24px #00ff8822}
+#set b{color:#00ff88;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+#set input,#set textarea{width:100%;background:#021109;border:1px solid #00ff8833;color:#e8ffe8;border-radius:8px;padding:9px;font-size:16px;-webkit-user-select:text;user-select:text;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+#set textarea{height:110px}#set button{background:#00ff88;border:0;color:#03140a;border-radius:10px;padding:11px;font-weight:800;font-size:15px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<video id="v" class="m" autoplay playsinline muted></video>
+<div id="shade"></div>
+<div id="tick">
+  <div id="tickbrand">
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+      <rect x="1.5" y="8" width="2" height="5" fill="#ff4d5e"/>
+      <rect x="2.2" y="6" width=".6" height="8" fill="#ff4d5e"/>
+      <rect x="5.5" y="4" width="2" height="8" fill="#00ff88"/>
+      <rect x="6.2" y="2.5" width=".6" height="10.5" fill="#00ff88"/>
+      <rect x="9.5" y="6" width="2" height="6" fill="#00ff88"/>
+      <rect x="10.2" y="5" width=".6" height="8" fill="#00ff88"/>
+      <rect x="13" y="3" width="2" height="9" fill="#ff4d5e"/>
+      <rect x="13.7" y="2" width=".6" height="11" fill="#ff4d5e"/>
+    </svg>
+    Degen Live
+  </div>
+  <div id="tickclip"><div id="ticki"></div></div>
+</div>
+<div id="top">
+  <div id="pill"><div id="av">A</div><div id="un"></div></div>
+  <div id="live">LIVE</div>
+  <div class="chip">👁 <span id="vc">12</span><span id="sp"></span></div>
+  <div class="chip" id="tm">00:00</div>
+</div>
+<button id="flip" aria-label="flip camera">⟳</button>
+<div id="gift"></div>
+<div id="feed"></div>
+<form id="bar">
+  <input id="say" placeholder="Say something…" autocomplete="off" enterkeyhint="send">
+  <button type="button" id="hb" aria-label="send rockets">🚀</button>
+</form>
+<div id="start">
+  <div class="logo">
+    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+      <rect x="0" y="0" width="42" height="42" rx="10" fill="#06140c" stroke="#00ff88" stroke-width="1.5"/>
+      <rect x="6" y="22" width="5" height="12" fill="#ff4d5e"/>
+      <rect x="7.8" y="16" width="1.4" height="20" fill="#ff4d5e"/>
+      <rect x="15" y="12" width="5" height="20" fill="#00ff88"/>
+      <rect x="16.8" y="7" width="1.4" height="27" fill="#00ff88"/>
+      <rect x="24" y="16" width="5" height="16" fill="#00ff88"/>
+      <rect x="25.8" y="12" width="1.4" height="22" fill="#00ff88"/>
+      <rect x="33" y="10" width="5" height="22" fill="#ff4d5e"/>
+      <rect x="34.8" y="6" width="1.4" height="28" fill="#ff4d5e"/>
+    </svg>
+    <b>Degen Live</b>
+  </div>
+  <p>ready to go live?</p>
+  <div class="go">Tap to start</div>
+</div>
+<div id="set"><div class="b"><b>Settings</b>
+<label>Username<input id="sU"></label>
+<label>Viewer min<input id="sMin" type="number"></label>
+<label>Viewer max<input id="sMax" type="number"></label>
 <label>Comment speed (0.5 slow – 3 fast)<input id="sS" type="number" step="0.1"></label>
-<label>Custom comments (one per line)<textarea id="sX"></textarea></label><button id="sv">Save</button></div></div>
+<label>Custom comments (one per line)<textarea id="sX"></textarea></label>
+<button id="sv">Save</button></div></div>
 <script>
-const C=`just joined 👋|where are you rn?|lol the lighting|say hi to me pls|first time catching you live|who's that behind you 😂|heyyy|omg ur live!!|hiii from manchester|wagwan|yooo|hello from leeds 👋|what we sayin|this is so random lol|love this 😍|ur so funny|can u say my name|shout out pls 🙏|whats the plan tonight|where's this??|is that london?|bruv 😂😂|nahhh|im dead 💀|💀💀💀|😂😂😂|🔥🔥|❤️❤️❤️|ur vibe is unreal|tell ur mate i said hi|whos ur friend?|mate the background 😭|turn the camera round|can u show us around|been waiting for u to go live|notifs on 🔔|first!!|second lol|late as usual 😅|just got home from work, perfect timing|sound is a bit quiet|cant hear u properly|ok now i can hear u|wifi dying sorry|whats ur outfit from?|love the jacket|where'd u get the hoodie|ur hair looks sick|glow up fr ✨|this app is mad|how long u live for?|stay on longer pls|dont go yet|is it raining there|its freezing here|weather is grim innit|having my tea watching this|eating chips rn lol|cuppa and this 🫖|someone pls explain whats going on|whats happening lol|context??|i just tuned in what did i miss|u guys are chaos 😂|pls do a q&a|q: fav food?|q: tea or coffee|whats ur star sign|team pineapple pizza 🍍|whos winning tonight?|did u watch the match|up the toon ⚫⚪|arsenal fans where u at|united are cooked|city again innit|lmaooo|lmao|haha|hahahaha|bro what 😭|nooo way|stoppp|yesss|facts|real|so true|same tbh|honestly same|literally me|me fr|this is the content i signed up for|10/10|w stream|massive W|L lighting tho jk|ur camera is so clear|what phone u got|iphone or android?|zoom in lol|wave at the camera 👋|do a spin|dance!!|play some music|what song is this|tune 🎶|turn it up|whos the guy in the back 👀|ur friends look fun|say hi to everyone|hi everyone 👋|hiii chat|chat is moving fast|so many people here|viewers going up 📈|look at the viewers omg|ur blowing up|famous now 😎|remember us when ur famous|can i get a follow back|followed 💕|just followed u|sent u a dm|check ur dms|reply to my message lol|miss u!!|we need to link up soon|when we going out|come to brighton|come to birmingham pls|any glasgow people?|cardiff here 🏴|liverpool in the chat|essex massive|east london stand up|south london innit|from bristol 👋|watching from dublin ☘️|watching from spain 🇪🇸|watching on my break|supposed to be revising lol|meant to be asleep 😴|its so late why am i here|can u do this every week|ur the best|love u lot|wholesome|aww cute|ur so pretty|lookin good|drip check 💧|where u off to after|is it ur bday?|happy birthday!!! 🎂|whats the occasion|celebrating something?|cheers 🥂|whats in the cup 👀|thats not water 😂|behave|oi oi|calm down 😂|cheeky|ur actually hilarious|i cant breathe 😂|my mum is watching with me lol|my sister says hi|my cat is watching too 🐱|whos dog is that??|wait is that a dog 🐶|show the dog!!|go on then|do it do it|dareee|chat dared u|ok but why tho|thats wild|unreal|mad ting|no chance|swear down?|deadass?|actually crying|grwm next time pls|do a storytime|tell the story again|whats the tea ☕|spill|we need answers|lol ur face|that reaction 😂|again again|replay that|screenshotted 📸|clipping this|pls dont end|ok im staying till the end|hii again lol|back sorry phone died|helloooo|hiya|heya|alright?|you good?|how r u|ive been watching for ages|been here since the start|og viewer 😤|love from the chat 💖|sending love|have fun!!|enjoy ur night|stay safe x|xx|xoxo|gn everyone|bye bye 👋`.split('|');
-const N=`jordan.m_99|chloe_xo|deanoo7|its_priya|liam.k|mo_salahhh_fan|ellie.rose_|tomh_23|amz.j|kai.wright|sophiee_b|ryanwatts_|jade.xx|harvey_m10|lucyloo_|nathan.d__|aisha.k01|callum_jj|megan.t|ben_o_sull|zara.mxo|jake.fry|niamh_c|olly.pk|hannahh.r|danny_b07|freya.lou|sam_whit|tasha.v|reece_99x|georgiaa.m|connor_mck|ruby.k_|josh.t4|leah_rose|kieran.w|mia.sx|alfie_7|imogen.p|tyler_jb|poppy.h|ethann_|grace.ellis|joe_bloggz|katie.m_x|lewis_d22|abbie.f|marcus.o|fatima_z|dan.the.man|holly_ann|jamie.r|millie.b_|aaron_k8|chantelle.x|owen.p|beth_wh|zak_ali|evie.j|charlie_bx|yasmin.r|luke.s97|amelia_t|harry.g_|sian.l|rhys_jones1|lauren.k|adam_99|tia.marie|max.pow|courtney.s|jacob_lk|shannon.o|nico.r|emily_jx|toby.w|sasha_b|kyle.m|bella.ruth|hamza.k|lily.ann_|sean_obr|naomi.d|finn_h|abi.chow|leon.m|rosie_p|dylan.e|precious.o|archie_b|esme.lu|mason.t_|keira_x|riz_khan|jess.palmer|elliot.c|demi.l|ollie_bb|sana.m|brandon_k|talia.r|stevo_44|gemma.w|ross.mc|ayesha_j|cam.b|lottie.f|joel_x|nadia.h|billy.r|carys.e|jay.mills|anya_k|declan.f|tilly.b|kofi.a|maisie_m|craig.t|ruthie.o|deano.p|lexi_g|ash.r|phoebe.j|vinny_c|eva.s`.split('|');
-const G=[['Rose','🌹'],['Sparkle','✨'],['Glow Star','🌟'],['Doughnut','🍩'],['Rocket','🚀'],['Crown','👑'],['Teddy','🧸'],['Fireball','🔥'],['Sunbeam','☀️'],['Disco Ball','🪩']];
-const COL=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#38d9a9','#4dabf7','#9775fa','#f783ac','#e599f7','#63e6be'];
-const $=id=>document.getElementById(id),R=a=>a[Math.random()*a.length|0],ls=localStorage;
-let S={u:ls.u||'your_name',cap:+ls.cap||2400,sp:+ls.sp||1,x:ls.x||''};
+const C=`ser what's the CA 👀|aped 2 SOL lfg|dev is based|chart looks cooked ngl|wen moon|jeets selling already smh|bonded!!|who's buying the dip|gm degens|just got rugged on another one 💀|paper hands everywhere|send it 🚀|nfa but this is going to the moon|whale just bought|is this on dex yet|kol shilled this earlier|lfggg|dev just cooked|liquidity looking thin tbh|this chart is printing|we bonding soon?|almost bonded|bonded lets gooo|graduation incoming|mcap is a joke rn|still early??|how early are we|entry was mid ngl|bought the top again 😭|i always buy the top|dip looks juicy|buying this dip|addicted to these charts|one more trade then im done|famous last words lol|this is my last degen play|nfa dyor obviously|not financial advice ser|what's the tax on this|is dev doxxed|anon dev scares me a bit|community taking over?|tg is popping off|discord or tg?|chart looking tasty|higher lows printing|we holding 💪|diamond handing this|im not selling|holding till 10x or zero|zero or hero|send it to valhalla|to the moon 🌕|wen 10x|10x incoming i can feel it|this might actually cook|or it rugs in 20 mins 😂|seen this movie before|classic dump pattern?|nah this feels different|copium is strong today|hopium levels maxed|we're so back|it's so over|we bounce from here surely|support looking clean|resistance at the last wick|wick was nasty|someone dumped a bag|jeet alert 🚩|stop jeeting ffs|hold the line|don't fade this|faded the last one and it ran|always fading the runners|sniped the launch|gas was crazy|tx landed late again|rpc is lagging|wallet won't sign 💀|wallet is being weird|prio fee too low maybe|bundle failed lol|bot sniped the supply|can we get a buy bot|volume is waking up|volume died already|dead chart walking|needs a catalyst|needs a tweet|needs volume|organic volume or bots?|looks organic to me|looks botted ngl|floor is in|double bottom?|bear flag or what|bull flag forming?|macd flipping? jk i don't even look|i just ape the candle|green candle go brrr|big green candle 🕯️|that wick shook me out 🥲|stopped out at the bottom|classic|ser the chart|send CA in chat|drop the CA|CA??|what's the ticker|new ticker or same one|name is fire actually|ticker is mid|logo goes hard|ct is talking about this|timeline is cooking|ct will catch on|still under the radar|don't let ct find this|once ct finds it we run|who's the dev|dev just bought more??|dev wallet moved|dev is based i swear|dev dumped a bit 😬|that's marketing spend surely|lp locked?|lp locked yes|mint revoked?|freeze auth?|did anyone check the socials|website is mid|meme is actually funny|need better memes|make some memes chat|raid when?|we raiding?|follow the accs|turn on notifs|first time catching a live like this|watching the chart and this at the same time|split screen mode activated|my pnl is in the mud|pnl looking decent for once|finally in profit|up 2x already??|down 40 don't look|averaging down like a clown|size was too big|should've started smaller|all in from the start 🤡|max degen mode|this is why i don't sleep|it's 3am why am i here|one more candle|can't sleep till we bond|uk gang where we at|london degens rise up|watching from manchester|gmt chat stand up|just got in from work, perfect timing|making tea and watching the chart 🫖|this better not rug while i'm at tesco|missed the last 5 runners|not missing this one|fomo is real|fomo'd at the top again|discipline is dead|risking what i can afford yeah right|only putting in fun money|famous last words part 2|wallet got drained last week still here 💀|new wallet new me|fresh wallet energy|don't click random links chat|ignore the dm scammers|someone's impersonating in dms|report that|good looks for the heads up|who's still in|who's out|paper handed at 1.5x 🧻|sold the bottom as usual|rebought higher 😭|round trip merchant|so proud of this community|chat is unhinged today|this live is chaotic i love it|say the ticker out loud|show the chart|flip the cam show the setup|what's on ur second screen|clean setup ser|that monitor is huge|on chain only baby|bridging rn pray for me|sol gas is cheap at least|rent was a surprise tho|closed some empty accounts today|claiming leftover sol|back to degenning|need a win tonight|this is the one (i've said that 12 times)|believe|we believe|low cap gem maybe|or literal zero|binary outcome i like it|volatility is the point|heart rate is up|hands are sweaty|don't look at the portfolio|alerts going mental|broke resistance|lost support|reclaim incoming|fakeout??|dev just posted|new post just dropped|pin the socials|banner goes hard|community is early|we need more holders|holder count climbing|top holders look okay|top 10 is a bit chunky|distribution is fine-ish|smart money in?|some decent wallets entered|a whale just ape'd|whale bought a fat bag|sell wall in the way|sell wall got eaten|book is thin|slippage was nasty|set slippage to 8|tx went through|we're in boys|we're in|entered|filled|out for a small win|out for a loss moving on|next ticker please|rotation incoming|rotating into this|taking profits slowly|trimming 20%|letting the rest ride|moonbag secured|never selling the last 10%|if it 100xs i'll cry happy tears|if it rugs i'll go outside for once|touch grass after this|one more then touch grass|liar you won't|fair|gm from the trenches|gn degens (lying i'm not sleeping)|trenches never close|onchain never sleeps|this chain is fast i can't keep up|snipers had a field day|fair launch energy?|stealth launch i missed it|caught the first candle lucky|late as usual|still time i think|maybe not maybe yes|50/50 degen math|risk it|yolo'd a bit|size responsibly friends|nfa but i like the vibe|vibes are immaculate|vibe is off actually wait no it's fine|trust the process|process is unhinged|based take|massive W if it holds|L if we lose this level|let him cook|dev let him cook|ser|anon thoughts?|anyone else seeing this|look at that candle|insane|absolutely cooked (bullish)|absolutely cooked (bearish)|idk anymore|charts are a religion now|technicals say up only|technicals say we're doomed|i trade on vibes only|vibes + hopium|hopium + copium + a prayer|sending a little more|adding a crumb|last add i promise|ok last last add|i'm done adding|liar again|chat keep me honest|don't let me ape more|too late i aped more|send 🚀|🚀🚀🚀|💎🙌|paper hands shaking|jeets out we go higher|bye jeets|thanks for the cheap coins|i'll take those bags|liquidity looking healthier|pool looks better now|mcap still tiny|room to run|or room to zero|both can be true|love this game|hate this game|love/hate this game|anyway i'm staying|staying till the end|don't end the live yet|stay live through the next candle|talk us through the chart|what's ur invalidation|where's ur stop|no stop only conviction 😂|that's how accounts die|true but still|degen till i die|uk market hours hitting different|new york waking up soon this might move|asia session was wild|london open pumped it last time|maybe again|alright let's see|here we go|lfg|lets bloody go|come on then|do something chart|move|up only please|please be nice to me|pnl pls|green pls|thx dev|thx chat|love the trenches|we gon be alright|probably|maybe|wen rich|soon tm|any day now|i believe in this one (for now)|pump.fun is lagging for me|fomo feed is moving too fast|another solana launch already|this curve is filling quick|bonding curve looking tasty|just missed a launch on pump.fun|refreshing the feed like a maniac|dev set a tight curve this time|watch the last 20 sol into the curve|if it bonds i'm staying for the first candle|first 5 mins after bond are chaos|don't ape the first red candle after bond|that's usually a fakeout ngl|or it dumps for real who knows|trenches today are brutal|trenches today are printing|i need a break from low caps|one more low cap then i'm done|said that yesterday too|gm from a fresh wallet`.split('|');
+const N=`degen_dave.sol|0xChloe|pumpinpete|solsniper99|diamondhandz_uk|rugpulled_ron|apezilla_|chartjunkie|wendip_dan|jeetno_more|trenchbaby|anon_rink|liqhunter|moonbag_mia|prio_fee_pete|freshwallet7|copium_carl|hopiumhannah|wickslayer|candlecooker|based_bren|gamblesam|nfa_nina|dyor_duke|slippage_sue|bundlemiss|rpc_ricky|gaswar_gaz|trench_tom|degenlisa|solordead|onchain_oli|paperhanded_p|whale_watchin|tinybags_|maxsize_min|clicker_cait|launchchaser|stealthmiss|fairlaunch_f|mintcheck_meg|lplocked_lee|freezeauth_|doxxme_not|anondev_fan|ctlurker|raidcaptain|memelord_uk|toadfarmer|blorb_maxxi|zestybags|nootnoot_x|glooptrader|sparkape|munchkinsol|sniper_sid|boundtobond|graduated_g|lowcaplucy|highrisk_harry|binary_beth|zerorhero|valhalla_v|stopnone|convicted_|sizein_sam|crumbadd|lastadd_lol|touchgrass_tmrw|trader_3am|tesco_and_trade|teatrader_uk|manc_degen|londonliq|leeds_lps|brumbags|glasgowgas|cardiff_charts|essexentry|scott_degen|irishonchain|waleswicks|bagsyben|ruggedagain|newwalletnewme|ignorelinks|smartmoney_s|dumbmoney_d|top10chunky|holdersup|volumeup_|volumedied|organicmaybe|bottedsus|floorisin|bearflagben|bullflag_bea|macd_idk|vibesonly_|uponly_ulric|dipbuyer_deb|topbuyer_tim|roundtrip_ray|moonbag10pct|trimmer_t|letitrid|pnlplease|greenplease|redacted_bags|ca_please|tickerless|logogoeshard|bannermaxxi|tgpoppin|revokedmaybe|bundleboy|prio_max|rpcbetter|txlanded|failedtx_fred|retryrick|lethimcook_|ser_seriously|anonthoughts|chatlurks|livewatcher|splitcreen|secondmonitor|trenches24|onchaininsomnia|blocktimeben|rentclaimer|winneeded|thisistheone_|saidit12x|soon_tm|wenrich_|believer_b|nfa_pls|dyorharder|funmoneyyeah|clownsize|allinandy|maxdegen_|one_more_cdl|bondingsoon|almostthere_|jeetalert|holdtheline_|dontfade|fadedagain|runnerchaser|lateentry_liz|earlyish|fiftyfifty|yologentle|immaculatevibes|trustprocess|basedtakes|massivew`.split('|');
+const G=[['Rocket','🚀'],['Diamond Hands','💎'],['Whale','🐋'],['Moon','🌕'],['Pump','🔥'],['Paper Hands','🧻'],['Laser Eyes','👀'],['Trend Candle','🕯️'],['Gold Bag','💰'],['Ape','🦍']];
+const TK=['FROG','BLORB','ZESTY','NOOT','GLOOP','WOMP','YAPPR','SNOOT','FLIB','MUNCH','SPARK','DRIPZ','NEONX','WOBBL','PLINK','ZORP','FIZZL','NIBBL','BOOPX','YONK','GLINT','PUDDL','HORNX','VIBEX'];
+const COL=['#00ff88','#3dffb0','#ff4d5e','#ffb347','#7ad7ff','#c8ff6b','#e599f7','#63e6be','#ffa94d','#9ee7ff'];
+const $=id=>document.getElementById(id),R=a=>a[Math.random()*a.length|0];
+const ls=localStorage;
+const K={u:'dl_u',min:'dl_min',max:'dl_max',sp:'dl_sp',x:'dl_x'};
+let S={u:ls.getItem(K.u)||'anon_degen',min:+ls.getItem(K.min)||7000,max:+ls.getItem(K.max)||15000,sp:+ls.getItem(K.sp)||1,x:ls.getItem(K.x)||ls.getItem('x')||''};
+if(!(S.max>S.min))S.max=S.min+8000;
 const pool=()=>C.concat(S.x.split('\n').map(s=>s.trim()).filter(Boolean));
-$('un').textContent=S.u;$('av').textContent=S.u[0].toUpperCase();
+const initial=n=>{const m=String(n).replace(/^0x/i,'').match(/[a-zA-Z0-9]/);return (m?m[0]:'?').toUpperCase()};
+function paintUser(){$('un').textContent=S.u;$('av').textContent=initial(S.u)}
+paintUser();
 let recent=[],viewers=12,t0,face='user',stream;
 function add(el){const f=$('feed');f.appendChild(el);while(f.children.length>30)f.firstChild.remove()}
-function comment(name,text){const d=document.createElement('div');d.className='c';const c=COL[[...name].reduce((a,b)=>a+b.charCodeAt(0),0)%COL.length];
-d.innerHTML=`<div class="ci" style="background:${c}">${name[0].toUpperCase()}</div><div><div class="cn"></div><div class="ct"></div></div>`;
-d.querySelector('.cn').textContent=name;d.querySelector('.ct').textContent=text;add(d)}
-function nextC(){const p=pool();let t,i=0;do{t=R(p)}while(recent.includes(t)&&i++<50);recent.push(t);if(recent.length>40)recent.shift();return t}
-function heart(x,y){const h=document.createElement('div');h.className='h';h.textContent=R(['❤️','💖','💕','💗','🧡','💜']);
+function badge(){const r=Math.random();if(r<.07)return'<span class="bdg wh">🟢 whale</span>';if(r<.14)return'<span class="bdg jt">🔴 jeet</span>';if(r<.19)return'<span class="bdg dm">💎 hands</span>';return''}
+function comment(name,text,own){const d=document.createElement('div');d.className='c';
+const c=COL[[...name].reduce((a,b)=>a+b.charCodeAt(0),0)%COL.length];
+const b=own?'':badge();
+d.innerHTML=`<div class="ci" style="background:${c}">${initial(name)}</div><div class="bubble"><div class="cn"></div><div class="ct"></div></div>`;
+const cn=d.querySelector('.cn');cn.textContent=name;if(b)cn.insertAdjacentHTML('beforeend',b);
+d.querySelector('.ct').textContent=text;add(d)}
+function nextC(){const p=pool();let t,i=0;do{t=R(p)}while(recent.includes(t)&&i++<80);recent.push(t);if(recent.length>40)recent.shift();return t}
+function floater(x,y){const h=document.createElement('div');h.className='h';h.textContent=R(['🚀','💎','🌕','🔥','🐋']);
 h.style.left=(x??innerWidth-60+Math.random()*30)+'px';h.style.top=(y??innerHeight-120)+'px';h.style.setProperty('--dx',(Math.random()*80-40)+'px');document.body.appendChild(h);setTimeout(()=>h.remove(),2500)}
 function loopC(){const r=Math.random();if(r<.1){const d=document.createElement('div');d.className='j';d.textContent=R(N)+' joined';add(d)}else comment(R(N),nextC());
-if(Math.random()<.3)for(let i=0;i<1+Math.random()*3;i++)setTimeout(heart,i*150);
+if(Math.random()<.3)for(let i=0;i<1+Math.random()*3;i++)setTimeout(floater,i*150);
 setTimeout(loopC,(1500+Math.random()*2500)/S.sp)}
-function loopV(){const room=S.cap-viewers;let d=Math.random()<.18?-(1+Math.random()*4|0):Math.ceil(Math.random()*Math.max(1,room*.02)+Math.random()*3);
-if(viewers>=S.cap)d=Math.round(Math.random()*10-6);viewers=Math.max(5,Math.min(S.cap,viewers+d));$('vc').textContent=viewers.toLocaleString('en-GB');setTimeout(loopV,800+Math.random()*1500)}
-function loopG(){setTimeout(()=>{const g=R(G),e=$('gift');e.textContent=`${R(N)} sent a ${g[0]} ${g[1]}`;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),3000);loopG()},15000+Math.random()*25000)}
-async function cam(){try{stream&&stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:face},audio:false});$('v').srcObject=stream;$('v').className=face=='user'?'m':''}catch(e){$('v').style.display='none'}}
-$('start').onclick=()=>{$('start').remove();const de=document.documentElement;(de.requestFullscreen||de.webkitRequestFullscreen||(()=>{})).call(de);cam();t0=Date.now();
-setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('tm').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);setTimeout(loopC,800);loopV();loopG()};
+function fmtV(n){n=Math.round(n);if(n>=1000){const k=n/1000;return k.toFixed(1).replace(/\.0$/,'')+'K'}return n.toLocaleString('en-GB')}
+function showV(){$('vc').textContent=fmtV(viewers)}
+let startV=280,rampFor=28,rampTarget=10000,ramped=false;
+function pickRamp(){startV=180+Math.random()*320|0;rampFor=20+Math.random()*20;const span=S.max-S.min;rampTarget=Math.round(S.min+span*(0.2+Math.random()*0.6));ramped=false;viewers=startV;showV()}
+function loopV(){const elapsed=(Date.now()-t0)/1000;
+if(!ramped){const p=Math.min(1,elapsed/rampFor),eased=1-Math.pow(1-p,2);const base=startV+(rampTarget-startV)*eased;const jit=(Math.random()*2-1)*Math.max(12,base*0.012);viewers=base+jit;if(p>=1){ramped=true;viewers=Math.max(S.min,Math.min(S.max,viewers))}}
+else{let d=(Math.random()-0.48)*(30+Math.random()*140);if(Math.random()<0.16)d=-(8+Math.random()*90);if(Math.random()<0.1)d*=2.2;if(viewers>S.max-250)d=-Math.abs(d)-20;if(viewers<S.min+250)d=Math.abs(d)+20;viewers=Math.max(S.min,Math.min(S.max,viewers+d))}
+showV();setTimeout(loopV,700+Math.random()*1100)}
+function toast(html,sell){const e=$('gift');e.classList.toggle('sell',!!sell);e.textContent=html;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),3000)}
+function loopG(){setTimeout(()=>{
+  if(Math.random()<.45){const amt=(0.4+Math.random()*18).toFixed(1),tk=R(TK),buy=Math.random()>.28;
+    toast(buy?`someone bought ${amt} SOL of $${tk}`:`someone sold ${amt} SOL of $${tk}`,!buy);
+  }else{const g=R(G);toast(`${R(N)} sent a ${g[0]} ${g[1]}`)}
+  loopG()},12000+Math.random()*20000)}
+function spark(){const w=52,h=18,n=9;let d='',x=0;
+  for(let i=0;i<n;i++){const up=Math.random()>.42,body=2+Math.random()*8,y=3+Math.random()*(12-body),wt=Math.random()*3,wb=Math.random()*3,col=up?'#00ff88':'#ff4d5e';
+    d+=`<rect x="${x+2.3}" y="${y-wt}" width="0.7" height="${body+wt+wb}" fill="${col}"/>`;
+    d+=`<rect x="${x+1.4}" y="${y}" width="2.4" height="${Math.max(1.2,body)}" fill="${col}"/>`;x+=5.6}
+  $('sp').innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${d}</svg>`}
+function fillTick(){const mk=()=>TK.map(t=>{const up=Math.random()>.48,chg=(0.2+Math.random()*38).toFixed(1);return `<span><b>$${t}</b><span class="${up?'up':'dn'}">${up?'▲':'▼'} ${up?'+':'-'}${chg}%</span></span>`}).join('');
+  $('ticki').innerHTML=mk()+mk()}
+async function cam(){try{stream&&stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:face},audio:false});$('v').srcObject=stream;$('v').className=face=='user'?'m':'';$('v').style.display='block'}catch(e){$('v').style.display='none'}}
+$('start').onclick=()=>{$('start').remove();const de=document.documentElement;(de.requestFullscreen||de.webkitRequestFullscreen||(()=>{})).call(de);cam();t0=Date.now();pickRamp();
+setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('tm').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+spark();setInterval(spark,3200);setTimeout(loopC,800);loopV();loopG()};
+fillTick();
 $('flip').onclick=e=>{e.stopPropagation();face=face=='user'?'environment':'user';cam()};
-document.addEventListener('pointerdown',e=>{if(e.target.closest('#bar,#set,#flip,#start,#live,#pill'))return;heart(e.clientX-14,e.clientY-14)});
-$('hb').onclick=()=>{for(let i=0;i<4;i++)setTimeout(heart,i*120)};
-$('bar').onsubmit=e=>{e.preventDefault();const v=$('say').value.trim();if(v)comment(S.u,v);$('say').value='';$('say').blur()};
-const openSet=()=>{$('sU').value=S.u;$('sC').value=S.cap;$('sS').value=S.sp;$('sX').value=S.x;$('set').style.display='flex'};
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#bar,#set,#flip,#start,#live,#pill'))return;floater(e.clientX-14,e.clientY-14)});
+$('hb').onclick=()=>{for(let i=0;i<4;i++)setTimeout(floater,i*120)};
+$('bar').onsubmit=e=>{e.preventDefault();const v=$('say').value.trim();if(v)comment(S.u,v,true);$('say').value='';$('say').blur()};
+const openSet=()=>{$('sU').value=S.u;$('sMin').value=S.min;$('sMax').value=S.max;$('sS').value=S.sp;$('sX').value=S.x;$('set').style.display='flex'};
 $('pill').onclick=openSet;let lp;const L=$('live');L.addEventListener('pointerdown',()=>lp=setTimeout(openSet,700));['pointerup','pointerleave','pointercancel'].forEach(k=>L.addEventListener(k,()=>clearTimeout(lp)));
 L.oncontextmenu=e=>e.preventDefault();
-$('sv').onclick=()=>{S.u=$('sU').value.trim()||'your_name';S.cap=Math.max(20,+$('sC').value||2400);S.sp=Math.min(3,Math.max(.5,+$('sS').value||1));S.x=$('sX').value;
-Object.assign(ls,{u:S.u,cap:S.cap,sp:S.sp,x:S.x});$('un').textContent=S.u;$('av').textContent=S.u[0].toUpperCase();$('set').style.display='none'};
+$('sv').onclick=()=>{S.u=$('sU').value.trim()||'anon_degen';let mn=Math.max(1,+$('sMin').value||7000),mx=Math.max(mn+100,+$('sMax').value||15000);if(mx<=mn)mx=mn+8000;S.min=mn;S.max=mx;S.sp=Math.min(3,Math.max(.5,+$('sS').value||1));S.x=$('sX').value;
+ls.setItem(K.u,S.u);ls.setItem(K.min,String(S.min));ls.setItem(K.max,String(S.max));ls.setItem(K.sp,String(S.sp));ls.setItem(K.x,S.x);
+if(ramped){viewers=Math.max(S.min,Math.min(S.max,viewers));showV()}else{const span=S.max-S.min;rampTarget=Math.round(S.min+span*(0.2+Math.random()*0.6))}
+paintUser();$('set').style.display='none'};
 document.addEventListener('gesturestart',e=>e.preventDefault());
-</script></body></html>
+</script>
+</body>
+</html>
